@@ -1,0 +1,77 @@
+# ======================
+# Node Modules
+# ======================
+node_modules/
+*/node_modules/
+
+# ======================
+# Environment Files
+# ======================
+.env
+.env.*
+!.env.example
+
+# ======================
+# Logs
+# ======================
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ======================
+# Build / Production
+# ======================
+dist/
+build/
+coverage/
+.next/
+out/
+
+# ======================
+# OS Files
+# ======================
+.DS_Store
+Thumbs.db
+
+# ======================
+# IDE Files
+# ======================
+.vscode/
+.idea/
+*.swp
+
+# ======================
+# TypeScript
+# ======================
+*.tsbuildinfo
+
+# ======================
+# MongoDB (if local db)
+# ======================
+/data/db
+*.db
+
+# ======================
+# Temporary Files
+# ======================
+tmp/
+temp/
+
+# ======================
+# Parcel / Vite Cache
+# ======================
+.cache/
+.vite/
+
+# ======================
+# Testing
+# ======================
+coverage/
+
+# ======================
+# Docker
+# ======================
+docker-compose.override.yml
