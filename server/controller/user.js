@@ -20,7 +20,7 @@ export const LoginUser = TryCatch(async (req, res) => {
 });
 
 export const VerifyUser = TryCatch(async (req, res) => {
-  const { email, otp } = req.body;
+  const { email, otp , role } = req.body;
   console.log(email, otp);
   const actualOtp = await OTP.findOne({
     email,
@@ -35,6 +35,7 @@ export const VerifyUser = TryCatch(async (req, res) => {
   let user = await User.findOne({
     email,
   });
+
   console.log("user", user);
   if (user) {
     const token = jwt.sign({ _id: user._id }, process.env.JWT, {
@@ -49,8 +50,10 @@ export const VerifyUser = TryCatch(async (req, res) => {
   } else {
     const newUser = await User.create({
       email: email,
+      role : role || 'user'
     });
-    const token = jwt.sign({ _id: user._id }, process.env.JWT, {
+    console.log('new user')
+    const token = jwt.sign({ _id: newUser._id }, process.env.JWT, {
       expiresIn: "15d",
     });
     await actualOtp.deleteOne();
